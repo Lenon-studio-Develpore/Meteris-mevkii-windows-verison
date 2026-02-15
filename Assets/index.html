@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meteris Mevkii | Ultra Pro Experience</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;400;700;900&family=Playfair+Display:ital,wght@0,400;0,900;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e4d2b;
+            --accent: #4caf50;
+            --bg: #050705;
+            --text: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --font-main: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Cinematic Particles (Simulated with CSS) */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, transparent, var(--bg)), url('Meteris1.webp');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 12vw, 8rem);
+            font-style: italic;
+            z-index: 2;
+        }
+
+        .hero p {
+            letter-spacing: 15px;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            z-index: 2;
+            font-weight: 100;
+        }
+
+        .lang-switch {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 6px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+        }
+
+        .lang-switch button {
+            border: none;
+            background: transparent;
+            color: #666;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.7rem;
+            transition: 0.4s;
+        }
+
+        .lang-switch button.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 150px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-style: italic;
+            margin-bottom: 4rem;
+            text-align: center;
+            color: var(--text);
+        }
+
+        /* PREMIUM VIDEO PLAYER */
+        .video-container {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            margin-bottom: 150px;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            filter: brightness(0.9);
+            transition: 0.5s;
+        }
+
+        .video-container:hover video {
+            filter: brightness(1);
+        }
+
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .video-container:hover .video-overlay {
+            opacity: 1;
+        }
+
+        /* ULTRA MASONRY GALLERY */
+        .masonry {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 25px;
+        }
+
+        .item {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            cursor: none;
+            transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 1.5s;
+            opacity: 0.8;
+        }
+
+        .item:hover {
+            transform: translateY(-15px) scale(1.02);
+            z-index: 10;
+            border-color: var(--accent);
+        }
+
+        .item:hover img {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .col-4 {
+            grid-column: span 4;
+            aspect-ratio: 1;
+        }
+
+        .col-6 {
+            grid-column: span 6;
+            aspect-ratio: 16/9;
+        }
+
+        .col-8 {
+            grid-column: span 8;
+            aspect-ratio: 16/9;
+        }
+
+        .col-3 {
+            grid-column: span 3;
+            aspect-ratio: 9/16;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 200vw;
+            background: rgba(76, 175, 80, 0.1);
+            position: fixed;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            mix-blend-mode: overlay;
+            display: none;
+        }
+
+        /* Download Elements */
+        .dl-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: 0.4s;
+        }
+
+        .item:hover .dl-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Update Shield Styling */
+        .shield-box {
+            background: radial-gradient(circle at top right, rgba(76, 175, 80, 0.05), transparent);
+            border: 1px solid var(--border);
+            border-radius: 60px;
+            padding: 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shield-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.01), transparent);
+            animation: shine 10s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        .btn-mega {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 25px 80px;
+            border-radius: 60px;
+            font-family: var(--font-main);
+            font-weight: 900;
+            letter-spacing: 5px;
+            cursor: pointer;
+            transition: 0.5s;
+            font-size: 0.9rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-mega:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(76, 175, 80, 0.4);
+        }
+
+        footer {
+            padding: 100px 40px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 0.7rem;
+            letter-spacing: 8px;
+            color: #222;
+            text-transform: uppercase;
+        }
+
+        /* Floating Controls */
+        .control-fab {
+            position: fixed;
+            bottom: 50px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+            background: white;
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 5000;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            transition: 0.5s;
+            font-size: 1.8rem;
+        }
+
+        .control-fab:hover {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Reveal Logic */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1.5s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor" id="cursor"></div>
+
+    <div class="lang-switch">
+        <button id="trBtn" class="active" onclick="setLang('tr')">TÜRKÇE</button>
+        <button id="enBtn" onclick="setLang('en')">ENGLISH</button>
+    </div>
+
+    <section class="hero active">
+        <p id="hero-sub" style="opacity: 0.5;">ANTALYA'NIN ZİRVESİ</p>
+        <h1 id="hero-title">Meteris Mevkii</h1>
+        <div style="font-size: 0.6rem; letter-spacing: 12px; color: var(--accent); margin-top: 40px; font-weight: 900;">
+            ULTRA PRO EDITION v0.8.9</div>
+    </section>
+
+    <div class="container">
+
+        <!-- Live Video Showcase -->
+        <section class="media-section reveal">
+            <h2 class="section-title" id="video-title">Zirveden Canlı Atmosfer</h2>
+            <div class="video-container">
+                <video id="mainVideo" loop muted autoplay poster="Meteris3.jpeg" onmouseover="this.play()"
+                    onmouseout="this.pause()">
+                    <source src="Meteris_Video1.mp4" type="video/mp4">
+                    Video desteklenmiyor.
+                </video>
+                <div class="video-overlay">
+                    <span style="font-size: 0.7rem; letter-spacing: 3px; font-weight: 700;">PRO MEDIA PLAYER ACTIVE ● 4K
+                        60FPS SIMULATION</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ultra Gallery -->
+        <section class="media-section reveal">
+            <h2 class="section-title" id="gallery-title">Derinlikli Medya Arşivi</h2>
+            <div class="masonry">
+                <div class="item col-8" onclick="zoom(this.children[0].src)">
+                    <img src="Meteris2.webp">
+                    <div class="dl-btn" onclick="dl(event, 'Meteris2.webp')">⬇️</div>
+                </div>
+                <div class="item col-4" onclick="zoom(this.children[0].src)">
+                    <img src="Meteris_New1.jpeg">
+                    <div class="dl-btn" onclick="dl(event, 'Meteris_New1.jpeg')">⬇️</div>
+                </div>
+                <div class="item col-3" onclick="zoom(this.children[0].src)">
+                    <img src="Meteris_New4.jpeg">
+                    <div class="dl-btn" onclick="dl(event, 'Meteris_New4.jpeg')">⬇️</div>
+                </div>
+                <div class="item col-6" onclick="zoom(this.children[0].src)">
+                    <img src="Meteris3.jpeg">
+                    <div class="dl-btn" onclick="dl(event, 'Meteris3.jpeg')">⬇️</div>
+                </div>
+                <div class="item col-3" onclick="zoom(this.children[0].src)">
+                    <img src="Meteris_New5.jpeg">
+                    <div class="dl-btn" onclick="dl(event, 'Meteris_New5.jpeg')">⬇️</div>
+                </div>
+                <div class="item col-4" onclick="zoom(this.children[0].src)">
+                    <img src="Meteris_New2.jpeg">
+                    <div class="dl-btn" onclick="dl(event, 'Meteris_New2.jpeg')">⬇️</div>
+                </div>
+                <div class="item col-4" onclick="zoom(this.children[0].src)">
+                    <img src="Meteris_New3.jpeg">
+                    <div class="dl-btn" onclick="dl(event, 'Meteris_New3.jpeg')">⬇️</div>
+                </div>
+                <div class="item col-4" onclick="zoom(this.children[0].src)">
+                    <img src="Meteris_New1.jpeg">
+                    <div class="dl-btn" onclick="dl(event, 'Meteris_New1.jpeg')">⬇️</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Update Shield -->
+        <section class="container" style="padding: 150px 0;">
+            <div class="shield-box reveal">
+                <h2 id="update-head" font-family: var(--font-serif); font-size: 3rem; margin-bottom: 30px;">Akıllı
+                    Güncelleme Yönetimi</h2>
+                <p id="update-p"
+                    style="color: #666; max-width: 800px; margin: 0 auto; line-height: 2; margin-bottom: 50px;">
+                    Sistem, GitHub altyapısını kullanarak v0.8.9 Pro sürümünü doğrular.
+                    Tüm EXE, DLL ve Asset dosyaları SHA256 ile anlık olarak taranır ve eşitlenir.
+                </p>
+                <button class="btn-mega" onclick="runUpdate()" id="update-btn">GÜNCELLEMELERİ ŞİMDİ DENETLE</button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        LENON STUDIO ● PRO EDITION ● 2026 ● ALL SYSTEMS OPERATIONAL
+    </footer>
+
+    <div class="control-fab" id="audioBtn" onclick="toggleAudio()">🔇</div>
+
+    <audio id="bgAudio" src="Arkaplan.opus" loop></audio>
+
+    <script>
+        const i18n = {
+            tr: {
+                heroSub: "ANTALYA'NIN ZİRVESİ",
+                heroTitle: "Meteris Mevkii",
+                videoTitle: "Zirveden Canlı Atmosfer",
+                galleryTitle: "Derinlikli Medya Arşivi",
+                updateHead: "Akıllı Güncelleme Yönetimi",
+                updateP: "Sistem, GitHub altyapısını kullanarak v0.8.9 Pro sürümünü doğrular. Tüm EXE, DLL ve Asset dosyaları SHA256 ile anlık olarak taranır.",
+                updateBtn: "GÜNCELLEMELERİ ŞİMDİ DENETLE"
+            },
+            en: {
+                heroSub: "THE SUMMIT OF ANTALYA",
+                heroTitle: "Meteris District",
+                videoTitle: "Live Atmosphere from Peak",
+                galleryTitle: "Deep Media Archive",
+                updateHead: "Intelligent Update Management",
+                updateP: "The system verifies v0.8.9 Pro via GitHub. All EXE, DLL, and Asset files are instantly scanned and synced using SHA256.",
+                updateBtn: "CHECK FOR UPDATES NOW"
+            }
+        };
+
+        function setLang(lang) {
+            document.querySelectorAll('.lang-switch button').forEach(b => b.classList.remove('active'));
+            document.getElementById(lang + 'Btn').classList.add('active');
+            const t = i18n[lang];
+            document.getElementById('hero-sub').innerText = t.heroSub;
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('video-title').innerText = t.videoTitle;
+            document.getElementById('gallery-title').innerText = t.galleryTitle;
+            document.getElementById('update-head').innerText = t.updateHead;
+            document.getElementById('update-p').innerText = t.updateP;
+            document.getElementById('update-btn').innerText = t.updateBtn;
+        }
+
+        const audio = document.getElementById('bgAudio');
+        let playing = false;
+        function toggleAudio() {
+            if (playing) { audio.pause(); playing = false; document.getElementById('audioBtn').innerText = '🔇'; }
+            else { audio.play(); playing = true; document.getElementById('audioBtn').innerText = '🎵'; }
+        }
+
+        function zoom(s) { window.chrome.webview.postMessage('zoom:' + s); }
+        function dl(e, s) { e.stopPropagation(); window.chrome.webview.postMessage('download:' + s); }
+        function runUpdate() { window.chrome.webview.postMessage('CHECK_UPDATES'); }
+
+        // Observer for reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('.item').forEach(i => {
+            i.addEventListener('mouseenter', () => { cursor.style.display = 'block'; });
+            i.addEventListener('mouseleave', () => { cursor.style.display = 'none'; });
+        });
+    </script>
+</body>
+
+</html>

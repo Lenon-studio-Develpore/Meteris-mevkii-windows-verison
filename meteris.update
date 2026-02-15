@@ -1,0 +1,8 @@
+UPDATE_PACKAGE_V1.2
+CHANGELOG:
+- Added Asset Inspector
+- Fixed UI Scaling
+- Improved Offline Media Player
+FILES_TO_REPLACE:
+- Assets/index.html
+- Assets/style.css
